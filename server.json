@@ -1,0 +1,61 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.microsoft-course-content/azure-sql",
+  "title": "Azure SQL MCP Server",
+  "description": "Query and explore Azure SQL databases via MCP tools",
+  "version": "1.0.0",
+  "websiteUrl": "https://github.com/Microsoft-Course-Content/copilot-studio-mcp-agent-sql",
+  "repository": {
+    "url": "https://github.com/Microsoft-Course-Content/copilot-studio-mcp-agent-sql",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "mcp-server-azure-sql",
+      "version": "1.0.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "AZURE_SQL_SERVER",
+          "description": "Azure SQL server hostname (e.g., myserver.database.windows.net)",
+          "isRequired": true,
+          "isSecret": false,
+          "format": "string"
+        },
+        {
+          "name": "AZURE_SQL_DATABASE",
+          "description": "Azure SQL database name",
+          "isRequired": true,
+          "isSecret": false,
+          "format": "string"
+        },
+        {
+          "name": "AZURE_SQL_USERNAME",
+          "description": "Database username",
+          "isRequired": true,
+          "isSecret": false,
+          "format": "string"
+        },
+        {
+          "name": "AZURE_SQL_PASSWORD",
+          "description": "Database password",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "AZURE_SQL_DRIVER",
+          "description": "ODBC driver name (default: ODBC Driver 18 for SQL Server)",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
